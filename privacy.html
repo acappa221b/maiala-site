@@ -44,14 +44,33 @@
         como importante fica na caixa. O dono desliga quando quiser, e pode
         pedir para desfazer: os marcadores saem e o que foi arquivado volta
         &agrave; caixa de entrada;</li>
+    <li>arruma a caixa de entrada inteira em pastas por assunto, s&oacute; quando
+        o dono pede: l&ecirc; o remetente e o assunto (nunca o texto), monta um
+        plano de pastas <code>Pastas/...</code> e mostra ao dono. Nada muda antes
+        de ele aprovar. Aprovado, cria as pastas e tira os e-mails da caixa de
+        entrada para elas. E-mail com estrela, dos &uacute;ltimos 7 dias ou
+        n&atilde;o lido dos &uacute;ltimos 30 dias fica na caixa. O dono pode
+        pedir para desfazer, at&eacute; 60 dias depois. Montar o plano usa o modelo de IA e gasta dentro
+        do teto di&aacute;rio que o dono configurou;</li>
+    <li>manda para a lixeira do Gmail a propaganda com mais de 6 meses, s&oacute;
+        a que o pr&oacute;prio Gmail p&ocirc;s em Promo&ccedil;&otilde;es (sem
+        estrela, sem a marca de importante e sem nenhum marcador do dono), e
+        s&oacute; a que est&aacute; na caixa de entrada ou na pasta de propaganda
+        que o aplicativo criou. O que o dono arquivou ou guardou nos marcadores
+        dele nunca vai. S&oacute; vai depois que o dono confirma falando, e nunca
+        mais do que o n&uacute;mero que ele confirmou. O Gmail apaga de vez o que
+        est&aacute; na lixeira depois de 30 dias; at&eacute; l&aacute;, o dono
+        pode pedir para trazer de volta, e cada e-mail volta para onde estava;</li>
     <li>envia uma resposta somente depois que o dono confirma, falando ou
         escrevendo;</li>
     <li>l&ecirc; o endere&ccedil;o de e-mail da conta, para mostrar qual conta
         est&aacute; conectada.</li>
   </ul>
-  <p>O aplicativo n&atilde;o apaga e-mails (arquivar n&atilde;o apaga: o e-mail
-     fica em &ldquo;Todos os e-mails&rdquo;) e n&atilde;o acessa nenhum outro
-     servi&ccedil;o do Google.</p>
+  <p>O aplicativo n&atilde;o apaga e-mails de vez (arquivar e mover para uma
+     pasta n&atilde;o apagam: o e-mail fica em &ldquo;Todos os e-mails&rdquo;).
+     A &uacute;nica ida &agrave; lixeira &eacute; a da propaganda velha, acima,
+     com a confirma&ccedil;&atilde;o falada do dono. Ele n&atilde;o acessa
+     nenhum outro servi&ccedil;o do Google.</p>
 
   <h2>3. Onde os dados ficam</h2>
   <p>O token de renova&ccedil;&atilde;o fica no cofre cifrado do Windows, no
@@ -72,6 +91,13 @@
      assunto, a data e os primeiros 1.500 caracteres do texto. O que o Gmail
      j&aacute; separou em Promo&ccedil;&otilde;es, Social, Atualiza&ccedil;&otilde;es
      e F&oacute;runs n&atilde;o vai ao modelo.</p>
+  <p>Na arruma&ccedil;&atilde;o da caixa inteira, vai ao modelo s&oacute; o nome
+     e o endere&ccedil;o de cada remetente, quantos e-mails ele mandou, se ele
+     tem lista de descadastro (sim ou n&atilde;o) e at&eacute; 3 assuntos, para
+     o modelo escolher a pasta. O texto dos e-mails
+     n&atilde;o vai. O que o Gmail p&ocirc;s em Promo&ccedil;&otilde;es vai para
+     a pasta de propaganda sem passar pelo modelo, e o modelo nunca escolhe o que
+     vai para a lixeira.</p>
 
   <h2>5. O que o aplicativo n&atilde;o faz</h2>
   <ul>
@@ -99,11 +125,30 @@
   <h2>8. Por quanto tempo os dados ficam</h2>
   <p>O acesso fica guardado s&oacute; enquanto a conta est&aacute; conectada.
      &ldquo;Desconectar&rdquo; apaga o acesso do cofre e das c&oacute;pias de
-     seguran&ccedil;a. As c&oacute;pias locais s&atilde;o trocadas a cada 7 dias.</p>
+     seguran&ccedil;a. O aplicativo faz c&oacute;pias de seguran&ccedil;a locais
+     todo dia; ficam s&oacute; as c&oacute;pias dos 7 &uacute;ltimos dias em que o
+     computador fez c&oacute;pia (se ele ficar desligado, a mais velha pode ter
+     mais de 7 dias). O que sai de um arquivo continua nas c&oacute;pias feitas
+     antes, at&eacute; essas c&oacute;pias sa&iacute;rem.</p>
   <p>A organiza&ccedil;&atilde;o guarda, no computador do dono, um registro do que
      mudou (a conta, o n&uacute;mero do e-mail no Gmail, o marcador posto e se
      arquivou), para poder desfazer. O registro n&atilde;o guarda o assunto, o
-     remetente nem o texto, e cada linha sai depois de 30 dias.</p>
+     remetente nem o texto, e cada linha sai do arquivo depois de 30 dias (e
+     das c&oacute;pias de seguran&ccedil;a quando elas saem, como diz acima).</p>
+  <p>A arruma&ccedil;&atilde;o guarda, no computador do dono, o &uacute;ltimo
+     plano de cada conta (as pastas e quantos e-mails v&atilde;o para cada uma),
+     um resumo da &uacute;ltima arruma&ccedil;&atilde;o feita, e um registro do
+     que moveu ou mandou para a lixeira (a conta, o n&uacute;mero do e-mail no
+     Gmail e a pasta), para poder desfazer. Enquanto o plano espera a
+     aprova&ccedil;&atilde;o (at&eacute; 24 horas), ele guarda tamb&eacute;m um
+     resumo (sha-256, sem o endere&ccedil;o escrito) de cada remetente; esse resumo
+     sai do arquivo quando o plano &eacute; feito, cancelado ou passa de 24 horas.
+     O registro n&atilde;o guarda o assunto, o remetente nem o texto, e cada
+     linha sai do arquivo depois de 60 dias. As c&oacute;pias de seguran&ccedil;a
+     di&aacute;rias levam esses arquivos como eles est&atilde;o, e o que saiu
+     deles sai das c&oacute;pias quando elas saem, como diz acima. Tudo isso
+     sai do arquivo e das c&oacute;pias quando o dono pede para esquecer o
+     e-mail.</p>
 
   <h2>9. Mudan&ccedil;as nesta pol&iacute;tica</h2>
   <p>Se o aplicativo mudar o que acessa, esta p&aacute;gina muda junto, e a data
